@@ -1,3 +1,4 @@
+import { dirname } from "node:path";
 import {
 	l10n,
 	type MessageItem,
@@ -7,6 +8,7 @@ import {
 import type { Extension } from "./extension.js";
 import { getActiveTextEditor } from "./get-active.js";
 import { getToolUrl } from "./git/get-tool-url.js";
+import { getSourceRange } from "./git/source-range.js";
 import { gitShow } from "./gitblame.gitShow.js";
 import { infoMessage } from "./message.js";
 import { PropertyStore } from "./PropertyStore.js";
@@ -51,13 +53,16 @@ export async function quickInfo(
 		});
 	}
 
-	await extension.view.set(lineAware.commit, getActiveTextEditor());
-
+	const editor = getActiveTextEditor();
+	await extension.view.set(lineAware.commit, editor);
+	const format = PropertyStore.get("infoMessageFormat");
+	const tokens = normalizeCommitInfoTokens(lineAware.commit);
+	const range =
+		editor && format.includes("file.line.range")
+			? await getSourceRange(lineAware, dirname(editor.document.fileName))
+			: "";
 	const selected = await infoMessage(
-		parseTokens(
-			PropertyStore.get("infoMessageFormat"),
-			normalizeCommitInfoTokens(lineAware.commit),
-		),
+		parseTokens(format, { ...tokens, "file.line.range": range }),
 		actions,
 	);
 

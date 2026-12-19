@@ -84,6 +84,8 @@ Use the git blame `-w` flag.
 
 Message that appears when the `gitblame.quickInfo` command executes (when you click the status bar message).
 
+Quick Info also supports `${file.line.range}`. It shows the inclusive block of added lines containing the original blamed line, for example `15-19` or `42`. This token runs a local Git show for the source path only when requested. It compares paths without rename detection, so a renamed file may appear entirely new. If the patch is unavailable, exceeds 1 MiB, or takes over three seconds, the token is empty.
+
 ### `gitblame.statusBarMessageFormat`
 > Type: `string`
 
