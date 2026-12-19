@@ -1,7 +1,5 @@
 # Git Blame
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Sertion_vscode-gitblame&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Sertion_vscode-gitblame)
-
 Features:
 * See Git blame information in the status bar for the currently selected line.
 * See Git blame information in-line for your currently selected line.
